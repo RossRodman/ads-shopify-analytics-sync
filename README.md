@@ -13,8 +13,20 @@ Syncs a Shopify store, Meta Ads and Google Ads into Postgres, with an idempotent
 cp .env.example .env
 npm install
 npm run db:up
+npm run db:migrate
 npm run dev
 ```
+
+## Database schema
+
+| Table              | Key                                         | Purpose                                  |
+| ------------------ | ------------------------------------------- | ---------------------------------------- |
+| `shopify_orders`   | `(shop, order_id)`                          | Orders from the Shopify store            |
+| `ad_campaigns`     | `(platform, account_id, campaign_id)`       | Meta and Google Ads campaigns            |
+| `ad_daily_metrics` | `(platform, account_id, campaign_id, date)` | Daily spend and conversions per campaign |
+| `sync_runs`        | `id`                                        | Log of every sync run                    |
+
+Natural keys make every sync an upsert, so re-running a sync over the same date range never creates duplicates.
 
 ## Scripts
 
@@ -27,3 +39,4 @@ npm run dev
 | `npm run lint`              | Lint                        |
 | `npm run format`            | Format with Prettier        |
 | `npm run db:up` / `db:down` | Start / stop Postgres       |
+| `npm run db:migrate`        | Apply pending migrations    |
