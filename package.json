@@ -18,7 +18,8 @@
     "db:down": "docker compose down",
     "db:migrate": "tsx src/migrate.ts",
     "sync": "tsx src/sync.ts",
-    "sync:shopify": "tsx src/sync.ts shopify"
+    "sync:shopify": "tsx src/sync.ts shopify",
+    "sync:meta": "tsx src/sync.ts meta"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
