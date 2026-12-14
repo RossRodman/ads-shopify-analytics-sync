@@ -20,7 +20,8 @@
     "sync": "tsx src/sync.ts",
     "sync:shopify": "tsx src/sync.ts shopify",
     "sync:meta": "tsx src/sync.ts meta",
-    "sync:google": "tsx src/sync.ts google"
+    "sync:google": "tsx src/sync.ts google",
+    "seed:demo": "tsx src/sync.ts demo"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
