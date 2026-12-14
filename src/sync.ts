@@ -1,8 +1,10 @@
 import { closeDb } from "./db.js";
+import { syncMeta } from "./meta/sync.js";
 import { syncShopifyOrders } from "./shopify/sync.js";
 
 const jobs: Record<string, () => Promise<number>> = {
   shopify: syncShopifyOrders,
+  meta: syncMeta,
 };
 
 async function main() {

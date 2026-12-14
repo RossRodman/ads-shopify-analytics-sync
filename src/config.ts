@@ -12,6 +12,10 @@ const schema = z.object({
   SHOPIFY_CLIENT_ID: z.string().optional(),
   SHOPIFY_CLIENT_SECRET: z.string().optional(),
   SHOPIFY_API_VERSION: z.string().default("2026-10"),
+
+  META_ACCESS_TOKEN: z.string().optional(),
+  META_AD_ACCOUNT_ID: z.string().optional(),
+  META_API_VERSION: z.string().default("v25.0"),
 });
 
 export const config = schema.parse(process.env);
