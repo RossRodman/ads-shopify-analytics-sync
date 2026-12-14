@@ -19,7 +19,8 @@
     "db:migrate": "tsx src/migrate.ts",
     "sync": "tsx src/sync.ts",
     "sync:shopify": "tsx src/sync.ts shopify",
-    "sync:meta": "tsx src/sync.ts meta"
+    "sync:meta": "tsx src/sync.ts meta",
+    "sync:google": "tsx src/sync.ts google"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
