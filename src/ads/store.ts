@@ -1,4 +1,4 @@
-import { query } from "../db.js";
+import { upserter } from "../db.js";
 
 export type Platform = "meta" | "google";
 
@@ -27,49 +27,14 @@ export type DailyMetricRow = {
   source: "api" | "demo";
 };
 
-function upsertSql(table: string, columns: string[], keys: string[]) {
-  const list = columns.join(", ");
-  const updates = columns
-    .filter((c) => !keys.includes(c))
-    .map((c) => `${c} = excluded.${c}`)
-    .join(", ");
-
-  return `
-    insert into ${table} (${list}, synced_at)
-    select ${list}, now() from jsonb_populate_recordset(null::${table}, $1::jsonb)
-    on conflict (${keys.join(", ")}) do update set ${updates}, synced_at = now()
-  `;
-}
-
-const CAMPAIGNS_SQL = upsertSql(
+export const upsertCampaigns = upserter<CampaignRow>(
   "ad_campaigns",
-  ["platform", "account_id", "campaign_id", "name", "status", "objective", "currency", "raw"],
   ["platform", "account_id", "campaign_id"],
+  ["name", "status", "objective", "currency", "raw"],
 );
 
-const METRICS_SQL = upsertSql(
+export const upsertDailyMetrics = upserter<DailyMetricRow>(
   "ad_daily_metrics",
-  [
-    "platform",
-    "account_id",
-    "campaign_id",
-    "date",
-    "spend",
-    "impressions",
-    "clicks",
-    "conversions",
-    "conversion_value",
-    "currency",
-    "source",
-  ],
   ["platform", "account_id", "campaign_id", "date"],
+  ["spend", "impressions", "clicks", "conversions", "conversion_value", "currency", "source"],
 );
-
-async function upsert(sql: string, rows: unknown[]) {
-  if (rows.length === 0) return 0;
-  const { rowCount } = await query(sql, [JSON.stringify(rows)]);
-  return rowCount ?? 0;
-}
-
-export const upsertCampaigns = (rows: CampaignRow[]) => upsert(CAMPAIGNS_SQL, rows);
-export const upsertDailyMetrics = (rows: DailyMetricRow[]) => upsert(METRICS_SQL, rows);
