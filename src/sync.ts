@@ -1,5 +1,5 @@
 import { closeDb } from "./db.js";
-import { seedDemoAds } from "./demo/seed.js";
+import { seedDemo } from "./demo/seed.js";
 import { syncGoogleAds } from "./google/sync.js";
 import { syncMeta } from "./meta/sync.js";
 import { syncShopifyOrders } from "./shopify/sync.js";
@@ -8,7 +8,7 @@ const jobs: Record<string, () => Promise<number>> = {
   shopify: syncShopifyOrders,
   meta: syncMeta,
   google: syncGoogleAds,
-  demo: seedDemoAds,
+  demo: seedDemo,
 };
 
 async function main() {

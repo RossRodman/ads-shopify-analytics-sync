@@ -1,5 +1,6 @@
 import type { CampaignRow, DailyMetricRow, Platform } from "../ads/store.js";
 import type { AnomalyKind } from "../anomalies/detect.js";
+import { type ShopifyOrder, toOrderRow } from "../shopify/orders.js";
 import { day } from "../sync-runs.js";
 
 type DemoCampaign = {
@@ -28,6 +29,8 @@ export const DEMO_ACCOUNTS: Record<Platform, string> = {
   meta: "demo-meta",
   google: "demo-google",
 };
+
+export const DEMO_SHOP = "demo-shop.myshopify.com";
 
 const CAMPAIGNS: DemoCampaign[] = [
   {
@@ -217,4 +220,42 @@ export function generateDemoAds(to: Date, days: number, seed = 42) {
   );
 
   return { campaigns, metrics, anomalies };
+}
+
+export function generateDemoOrders(metrics: DailyMetricRow[], seed = 42) {
+  const rand = random(seed);
+  const conversions = new Map<string, number>();
+  for (const m of metrics) {
+    conversions.set(m.date, (conversions.get(m.date) ?? 0) + Number(m.conversions));
+  }
+
+  const orders: ShopifyOrder[] = [];
+  for (const [date, count] of [...conversions].sort()) {
+    for (let i = 0; i < Math.round(count * 1.2); i++) {
+      const id = 1001 + orders.length;
+      const price = (40 + rand() * 70).toFixed(2);
+      const createdAt = `${date}T${String(Math.floor(rand() * 24)).padStart(2, "0")}:00:00Z`;
+      orders.push({
+        legacyResourceId: String(id),
+        name: `#${id}`,
+        createdAt,
+        updatedAt: createdAt,
+        processedAt: createdAt,
+        cancelledAt: null,
+        currencyCode: "USD",
+        test: false,
+        displayFinancialStatus: "PAID",
+        displayFulfillmentStatus: "FULFILLED",
+        customer: null,
+        subtotalPriceSet: { shopMoney: { amount: price } },
+        totalDiscountsSet: null,
+        totalTaxSet: null,
+        totalPriceSet: { shopMoney: { amount: price } },
+        totalRefundedSet: null,
+        customerJourneySummary: null,
+      });
+    }
+  }
+
+  return orders.map((o) => toOrderRow(DEMO_SHOP, o));
 }

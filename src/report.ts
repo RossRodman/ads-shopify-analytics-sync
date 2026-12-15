@@ -10,7 +10,7 @@ async function main() {
 
   await mkdir("reports", { recursive: true });
   const file = `reports/${day(new Date())}.md`;
-  await writeFile(file, `# Ads report, last ${days} days\n\n${report}\n`);
+  await writeFile(file, `${report}\n`);
 
   console.log(report);
   console.log(`\nSaved to ${file}`);
