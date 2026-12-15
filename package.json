@@ -23,9 +23,11 @@
     "sync:google": "tsx src/sync.ts google",
     "seed:demo": "tsx src/sync.ts demo",
     "test": "vitest run",
-    "dashboard": "tsx src/dashboard/server.ts"
+    "dashboard": "tsx src/dashboard/server.ts",
+    "report": "tsx src/report.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
     "dotenv": "^18.0.10",
     "pg": "^8.23.1",
     "zod": "^4.6.7"

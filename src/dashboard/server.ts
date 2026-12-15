@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { createServer, type ServerResponse } from "node:http";
 import { fileURLToPath } from "node:url";
+import { findAnomalies } from "../anomalies/detect.js";
 import { config } from "../config.js";
 import { closeDb } from "../db.js";
 import { getCampaigns, getDaily, getSummary } from "./queries.js";
@@ -17,6 +18,7 @@ const api: Record<string, (days: number) => Promise<unknown>> = {
   "/api/summary": getSummary,
   "/api/daily": getDaily,
   "/api/campaigns": getCampaigns,
+  "/api/anomalies": findAnomalies,
 };
 
 function send(res: ServerResponse, status: number, type: string, body: string | Buffer) {

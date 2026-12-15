@@ -26,6 +26,7 @@ export default defineConfig({
       GOOGLE_ADS_REFRESH_TOKEN: "google-refresh-token",
       GOOGLE_ADS_DEVELOPER_TOKEN: "developer-token",
       GOOGLE_ADS_CUSTOMER_ID: "123-456-7890",
+      ANTHROPIC_API_KEY: "anthropic-key",
     },
   },
 });

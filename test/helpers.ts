@@ -1,7 +1,8 @@
 import { vi } from "vitest";
 import { query } from "../src/db.js";
 
-export const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
+export const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 
 export function mockFetch(handler: (url: URL, body: string) => Response) {
   vi.stubGlobal(

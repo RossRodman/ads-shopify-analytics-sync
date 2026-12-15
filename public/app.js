@@ -11,6 +11,14 @@ const money = (v) => (v == null ? "—" : number.format(v));
 const ratio = (v) => (v == null ? "—" : `${decimal.format(v)}×`);
 const pct = (v) => (v == null ? "—" : percent.format(v));
 
+const ISSUES = {
+  spend_spike: ["Spend spike", "spend", money],
+  zero_spend: ["No spend", "spend", money],
+  conversion_drop: ["Conversion drop", "cvr", pct],
+  ctr_drop: ["CTR drop", "ctr", pct],
+  roas_decline: ["ROAS decline", "roas", ratio],
+};
+
 const charts = {};
 
 function css(name) {
@@ -122,12 +130,39 @@ function renderCharts(daily) {
   });
 }
 
+const platformCell = (platform) =>
+  `<td><span class="dot" style="background: var(--${platform})"></span>${platform === "meta" ? "Meta" : "Google"}</td>`;
+
+const escapeHtml = (text) => text.replace(/</g, "&lt;");
+
+function renderAnomalies(rows) {
+  if (!rows.length) {
+    document.getElementById("anomalies").innerHTML =
+      '<tr><td colspan="6">No anomalies in this period</td></tr>';
+    return;
+  }
+  document.getElementById("anomalies").innerHTML = rows
+    .map((a) => {
+      const [label, key, format] = ISSUES[a.kind];
+      const dates = a.dates.map((d) => d.slice(5));
+      return `<tr>
+        ${platformCell(a.platform)}
+        <td>${escapeHtml(a.name)}</td>
+        <td>${label}</td>
+        <td>${dates.length > 1 ? `${dates[0]} – ${dates.at(-1)}` : dates[0]}</td>
+        <td>${format(a.actual[key])}</td>
+        <td>${format(a.baseline[key])}</td>
+      </tr>`;
+    })
+    .join("");
+}
+
 function renderCampaigns(rows) {
   document.getElementById("campaigns").innerHTML = rows
     .map(
       (r) => `<tr>
-        <td><span class="dot" style="background: var(--${r.platform})"></span>${r.platform === "meta" ? "Meta" : "Google"}</td>
-        <td>${r.name.replace(/</g, "&lt;")}</td>
+        ${platformCell(r.platform)}
+        <td>${escapeHtml(r.name)}</td>
         <td>${money(r.spend)}</td>
         <td>${number.format(r.conversions)}</td>
         <td>${money(r.revenue)}</td>
@@ -140,15 +175,17 @@ function renderCampaigns(rows) {
 }
 
 async function render(days) {
-  const [summary, daily, campaigns] = await Promise.all([
+  const [summary, daily, campaigns, anomalies] = await Promise.all([
     load("/api/summary", days),
     load("/api/daily", days),
     load("/api/campaigns", days),
+    load("/api/anomalies", days),
   ]);
 
   document.getElementById("empty").hidden = summary.spend > 0 || summary.orders > 0;
   renderTiles(summary);
   renderCharts(daily);
+  renderAnomalies(anomalies);
   renderCampaigns(campaigns);
 }
 

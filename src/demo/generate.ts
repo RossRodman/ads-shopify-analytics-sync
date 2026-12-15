@@ -1,4 +1,5 @@
 import type { CampaignRow, DailyMetricRow, Platform } from "../ads/store.js";
+import type { AnomalyKind } from "../anomalies/detect.js";
 import { day } from "../sync-runs.js";
 
 type DemoCampaign = {
@@ -14,9 +15,6 @@ type DemoCampaign = {
 };
 
 type Effect = { spend?: number; ctr?: number; cvr?: number };
-
-export type AnomalyKind =
-  "spend_spike" | "conversion_drop" | "ctr_drop" | "roas_decline" | "zero_spend";
 
 export type DemoAnomaly = {
   kind: AnomalyKind;

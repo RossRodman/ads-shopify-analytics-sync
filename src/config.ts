@@ -25,6 +25,9 @@ const schema = z.object({
   GOOGLE_ADS_LOGIN_CUSTOMER_ID: z.string().optional(),
   GOOGLE_ADS_CUSTOMER_ID: z.string().optional(),
   GOOGLE_ADS_API_VERSION: z.string().default("v22"),
+
+  ANTHROPIC_API_KEY: z.string().optional(),
+  ANTHROPIC_MODEL: z.string().default("claude-opus-5-5"),
 });
 
 export const config = schema.parse(process.env);

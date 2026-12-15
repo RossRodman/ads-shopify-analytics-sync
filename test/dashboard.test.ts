@@ -123,6 +123,8 @@ describe("dashboard server", () => {
 
     const daily = await (await fetch(`${base}/api/daily?days=9999`)).json();
     expect(daily).toHaveLength(365);
+
+    expect(await (await fetch(`${base}/api/anomalies`)).json()).toEqual([]);
   });
 
   it("returns 404 for unknown paths", async () => {
