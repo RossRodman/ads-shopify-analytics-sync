@@ -138,7 +138,9 @@ td {
 }
 
 th:nth-child(-n + 2),
-td:nth-child(-n + 2) {
+td:nth-child(-n + 2),
+.anomalies th:nth-child(-n + 4),
+.anomalies td:nth-child(-n + 4) {
   text-align: left;
 }
 
