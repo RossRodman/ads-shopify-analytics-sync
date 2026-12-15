@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { type CampaignDay, detectAnomalies, findAnomalies } from "../src/anomalies/detect.js";
 import { createReport } from "../src/anomalies/report.js";
 import { generateDemoAds } from "../src/demo/generate.js";
-import { seedDemoAds } from "../src/demo/seed.js";
+import { seedDemo } from "../src/demo/seed.js";
 import { json, mockFetch } from "./helpers.js";
 
 function demoRows(to: Date) {
@@ -55,7 +55,7 @@ describe("anomaly detection", () => {
   });
 
   it("reads anomalies from the database", async () => {
-    await seedDemoAds();
+    await seedDemo();
     const found = await findAnomalies(28);
 
     expect(found.map((a) => a.kind).sort()).toEqual([
@@ -73,7 +73,7 @@ describe("anomaly detection", () => {
 
 describe("anomaly report", () => {
   it("sends totals and anomalies to Claude and returns the report", async () => {
-    await seedDemoAds();
+    await seedDemo();
     let request: Record<string, unknown> = {};
     mockFetch((url, body) => {
       expect(url.pathname).toBe("/v1/messages");
@@ -100,7 +100,7 @@ describe("anomaly report", () => {
   });
 
   it("fails when the model declines", async () => {
-    await seedDemoAds();
+    await seedDemo();
     mockFetch(() =>
       json({
         id: "msg_2",
