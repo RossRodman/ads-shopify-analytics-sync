@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ROAS Dashboard</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>ROAS Dashboard</h1>
+        <div class="range" role="group" aria-label="Date range">
+          <button data-days="7">7 days</button>
+          <button data-days="14">14 days</button>
+          <button data-days="28" aria-pressed="true">28 days</button>
+        </div>
+      </header>
+
+      <p id="empty" class="empty" hidden>
+        No data yet. Run <code>npm run seed:demo</code> or one of the sync commands.
+      </p>
+
+      <section class="tiles" id="tiles"></section>
+
+      <section class="card">
+        <h2>Ad spend per day</h2>
+        <div class="chart"><canvas id="spend"></canvas></div>
+      </section>
+
+      <section class="card">
+        <h2>ROAS per day</h2>
+        <div class="chart"><canvas id="roas"></canvas></div>
+      </section>
+
+      <section class="card">
+        <h2>Campaigns</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Campaign</th>
+                <th>Spend</th>
+                <th>Conversions</th>
+                <th>Revenue</th>
+                <th>ROAS</th>
+                <th>CTR</th>
+                <th>CPA</th>
+              </tr>
+            </thead>
+            <tbody id="campaigns"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

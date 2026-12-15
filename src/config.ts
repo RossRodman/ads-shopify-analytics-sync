@@ -7,6 +7,7 @@ const schema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   DATABASE_URL: z.string().min(1),
   SYNC_LOOKBACK_DAYS: z.coerce.number().int().positive().default(28),
+  PORT: z.coerce.number().int().positive().default(3000),
 
   SHOPIFY_SHOP: z.string().optional(),
   SHOPIFY_CLIENT_ID: z.string().optional(),

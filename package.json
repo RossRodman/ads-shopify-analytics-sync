@@ -22,7 +22,8 @@
     "sync:meta": "tsx src/sync.ts meta",
     "sync:google": "tsx src/sync.ts google",
     "seed:demo": "tsx src/sync.ts demo",
-    "test": "vitest run"
+    "test": "vitest run",
+    "dashboard": "tsx src/dashboard/server.ts"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
@@ -35,6 +36,7 @@
     "@types/pg": "^8.23.1",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
     "prettier": "^3.10.2",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
