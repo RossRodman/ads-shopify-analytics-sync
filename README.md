@@ -181,15 +181,7 @@ Tests run against a separate `<database>_test` database that is created and migr
 - **AI report**: the request to Claude, refusals, and skipping the model when there is nothing to report.
 - **Dashboard**: the queries and the server.
 
-```text
-✓ test/shopify-sync.test.ts > shopify sync > does not duplicate orders when run twice
-✓ test/meta-sync.test.ts > meta sync > does not duplicate daily metrics when run twice
-✓ test/google-sync.test.ts > google ads sync > does not duplicate daily metrics when run twice
-✓ test/demo-seed.test.ts > demo seed > produces the same rows when run twice and keeps api data
-✓ test/anomalies.test.ts > anomaly detection > finds every planted anomaly and nothing else
-
-Tests  19 passed (19)
-```
+![Tests: a repeated sync does not create duplicates](docs/screens/tests.png)
 
 GitHub Actions runs format, lint, typecheck, build, migrations (twice) and the tests against Postgres on every pull request.
 
